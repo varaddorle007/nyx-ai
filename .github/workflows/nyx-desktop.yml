@@ -15,13 +15,13 @@ jobs:
         include:
           - runner: windows-latest
             target: windows-x64-baseline
-              artifact: '*.exe'
+            artifact: '*.exe'
           - runner: macos-15
             target: darwin-arm64
-              artifact: '*.zip'
+            artifact: '*.zip'
           - runner: ubuntu-latest
             target: linux-x64-baseline
-              artifact: '*.AppImage'
+            artifact: '*.AppImage'
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 45
     env:
