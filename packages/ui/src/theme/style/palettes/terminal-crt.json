@@ -1,0 +1,35 @@
+{
+  "$schema": "https://opencode.ai/desktop-theme.json",
+  "name": "Terminal CRT",
+  "id": "terminal-crt",
+  "light": {
+    "palette": {
+      "neutral": "#020a03",
+      "ink": "#a6ffb8",
+      "primary": "#33ff66",
+      "accent": "#33ff66",
+      "interactive": "#33ff66",
+      "success": "#33ff66",
+      "warning": "#ffd23f",
+      "error": "#ff5c5c",
+      "info": "#66ffcc",
+      "diffAdd": "#0b4a1a",
+      "diffDelete": "#5a1414"
+    }
+  },
+  "dark": {
+    "palette": {
+      "neutral": "#020a03",
+      "ink": "#a6ffb8",
+      "primary": "#33ff66",
+      "accent": "#33ff66",
+      "interactive": "#33ff66",
+      "success": "#33ff66",
+      "warning": "#ffd23f",
+      "error": "#ff5c5c",
+      "info": "#66ffcc",
+      "diffAdd": "#0b4a1a",
+      "diffDelete": "#5a1414"
+    }
+  }
+}

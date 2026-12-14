@@ -1,0 +1,35 @@
+{
+  "$schema": "https://opencode.ai/desktop-theme.json",
+  "name": "Cyberpunk Amber",
+  "id": "cyberpunk-amber",
+  "light": {
+    "palette": {
+      "neutral": "#0a0805",
+      "ink": "#ffd98a",
+      "primary": "#ffb000",
+      "accent": "#ff7a1a",
+      "interactive": "#ffb000",
+      "success": "#c8ff3d",
+      "warning": "#ffd000",
+      "error": "#ff4d2e",
+      "info": "#ffcf5c",
+      "diffAdd": "#4a5a12",
+      "diffDelete": "#6e1d0e"
+    }
+  },
+  "dark": {
+    "palette": {
+      "neutral": "#0a0805",
+      "ink": "#ffd98a",
+      "primary": "#ffb000",
+      "accent": "#ff7a1a",
+      "interactive": "#ffb000",
+      "success": "#c8ff3d",
+      "warning": "#ffd000",
+      "error": "#ff4d2e",
+      "info": "#ffcf5c",
+      "diffAdd": "#4a5a12",
+      "diffDelete": "#6e1d0e"
+    }
+  }
+}

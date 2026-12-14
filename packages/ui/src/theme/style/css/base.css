@@ -1,0 +1,165 @@
+/*
+ * What every style theme shares. A style changes how things look, never where they are:
+ * only colors, backgrounds, borders drawn as shadows, radii, filters and transforms change
+ * here — never margins, padding, sizes, display or order. Each style sets the --nyx-*
+ * variables below and adds its own touches in its own file.
+ */
+
+html[data-nyx-style] {
+  /* The window shows the style's background through the app's outermost layer. */
+  --v2-background-bg-deep: transparent;
+  --nyx-panel-bg: color-mix(in srgb, var(--v2-background-bg-base) 80%, transparent);
+  --nyx-panel-solid: var(--v2-background-bg-base);
+  --nyx-panel-radius: 10px;
+  --nyx-panel-shadow: var(--v2-elevation-raised);
+  --nyx-panel-filter: blur(18px) saturate(1.4);
+  --nyx-sidebar-bg: var(--nyx-panel-bg);
+  --nyx-sidebar-shadow: none;
+  --nyx-overlay-bg: color-mix(in srgb, var(--v2-background-bg-layer-01) 90%, transparent);
+  --nyx-overlay-shadow: var(--v2-elevation-overlay);
+  --nyx-overlay-radius: 10px;
+  --nyx-input-bg: var(--v2-background-bg-base);
+  --nyx-input-shadow: var(--v2-elevation-button-neutral);
+  --nyx-input-radius: 12px;
+  --nyx-scrollbar: var(--v2-border-border-muted);
+  background-color: transparent;
+}
+
+html[data-nyx-style] body {
+  background: transparent;
+}
+
+/* --- the background ----------------------------------------------------------------------- */
+
+[data-component="nyx-backdrop"] {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--nyx-backdrop-base, #0b0b10);
+}
+
+[data-component="nyx-backdrop"] [data-slot="nyx-backdrop-art"] {
+  position: absolute;
+  /* Room for the blur to soften the edges inside the window rather than fade them in. */
+  inset: calc(var(--nyx-backdrop-blur, 0px) * -2);
+  /* Full background layers (each style's own, or the user's image from the app). */
+  background: var(--nyx-backdrop-art, none);
+  filter: blur(var(--nyx-backdrop-blur, 0px));
+}
+
+[data-component="nyx-backdrop"] [data-slot="nyx-backdrop-fx"] {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* The user's own image replaces the style's art and its effects. */
+[data-component="nyx-backdrop"][data-custom] [data-slot="nyx-backdrop-fx"] {
+  display: none;
+}
+
+[data-component="nyx-backdrop"] [data-slot="nyx-backdrop-dim"] {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: var(--nyx-backdrop-dim, 0);
+}
+
+/* --- panels: the sidebar and each screen's main card -------------------------------------- */
+
+html[data-nyx-style] [data-nyx-surface="panel"] {
+  background: var(--nyx-panel-bg);
+  border-radius: var(--nyx-panel-radius);
+  box-shadow: var(--nyx-panel-shadow);
+  -webkit-backdrop-filter: var(--nyx-panel-filter);
+  backdrop-filter: var(--nyx-panel-filter);
+}
+
+html[data-nyx-style] [data-component="nyx-workspace-sidebar"] {
+  background: var(--nyx-sidebar-bg);
+  box-shadow: var(--nyx-sidebar-shadow);
+  -webkit-backdrop-filter: var(--nyx-panel-filter);
+  backdrop-filter: var(--nyx-panel-filter);
+}
+
+/* Bands inside a panel that used to repaint the panel's color now let the glass show. */
+html[data-nyx-style] [data-component="session-composer-dock"] {
+  background: transparent;
+}
+
+/* The session's sticky title bar turns to frosted glass, so messages scrolling under it blur
+   away instead of showing through its title; its fade strip isn't needed then. */
+html[data-nyx-style] [data-session-title] > div {
+  background: var(--nyx-header-bg, color-mix(in srgb, var(--v2-background-bg-base) 35%, transparent));
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+}
+
+html[data-nyx-style] [data-session-title] + [aria-hidden="true"] {
+  visibility: hidden;
+}
+
+/* --- dialogs, menus and popovers ---------------------------------------------------------- */
+
+html[data-nyx-style]
+  :is(
+    [data-component="dialog-v2"] [data-slot="dialog-container"],
+    [data-component="menu-v2-content"],
+    [data-component="popover-content"],
+    [data-component="context-menu-content"],
+    [data-component="context-menu-sub-content"],
+    [data-component="hover-card-content"]
+  ) {
+  background: var(--nyx-overlay-bg);
+  box-shadow: var(--nyx-overlay-shadow);
+  border-radius: var(--nyx-overlay-radius);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  backdrop-filter: blur(24px) saturate(1.5);
+}
+
+/* --- inputs and the prompt box ------------------------------------------------------------ */
+
+html[data-nyx-style] [data-component="composer"] {
+  background: var(--nyx-input-bg);
+  box-shadow: var(--nyx-input-shadow);
+  border-radius: var(--nyx-input-radius);
+}
+
+html[data-nyx-style] :is([data-component="text-input-v2"], [data-component="textarea-v2"]) {
+  background: var(--nyx-input-bg);
+  box-shadow: var(--nyx-input-shadow);
+}
+
+/* --- scrollbars --------------------------------------------------------------------------- */
+
+html[data-nyx-style] .scroll-view__thumb::after,
+html[data-nyx-style] .scroll-view__thumb:hover::after,
+html[data-nyx-style] .scroll-view__thumb[data-dragging="true"]::after {
+  background: var(--nyx-scrollbar);
+}
+
+html[data-nyx-style] ::-webkit-scrollbar-thumb {
+  background: var(--nyx-scrollbar);
+  border-radius: 999px;
+}
+
+/* Without backdrop blur (some Linux setups), glass becomes a solid, readable panel. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-nyx-style] :is([data-nyx-surface="panel"], [data-component="nyx-workspace-sidebar"]) {
+    background: var(--nyx-panel-solid);
+  }
+
+  html[data-nyx-style]
+    :is(
+      [data-component="dialog-v2"] [data-slot="dialog-container"],
+      [data-component="menu-v2-content"],
+      [data-component="popover-content"],
+      [data-component="context-menu-content"],
+      [data-component="context-menu-sub-content"],
+      [data-component="hover-card-content"]
+    ) {
+    background: var(--nyx-panel-solid);
+  }
+}

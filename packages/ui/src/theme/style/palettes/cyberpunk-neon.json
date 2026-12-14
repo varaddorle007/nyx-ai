@@ -1,0 +1,35 @@
+{
+  "$schema": "https://opencode.ai/desktop-theme.json",
+  "name": "Cyberpunk Neon",
+  "id": "cyberpunk-neon",
+  "light": {
+    "palette": {
+      "neutral": "#07060d",
+      "ink": "#f6ecff",
+      "primary": "#ff2bd6",
+      "accent": "#22e4ff",
+      "interactive": "#ff2bd6",
+      "success": "#39ff88",
+      "warning": "#ffe14d",
+      "error": "#ff3b5c",
+      "info": "#22e4ff",
+      "diffAdd": "#0f5c35",
+      "diffDelete": "#7a1530"
+    }
+  },
+  "dark": {
+    "palette": {
+      "neutral": "#07060d",
+      "ink": "#f6ecff",
+      "primary": "#ff2bd6",
+      "accent": "#22e4ff",
+      "interactive": "#ff2bd6",
+      "success": "#39ff88",
+      "warning": "#ffe14d",
+      "error": "#ff3b5c",
+      "info": "#22e4ff",
+      "diffAdd": "#0f5c35",
+      "diffDelete": "#7a1530"
+    }
+  }
+}

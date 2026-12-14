@@ -1,0 +1,35 @@
+{
+  "$schema": "https://opencode.ai/desktop-theme.json",
+  "name": "Cyberpunk Ice",
+  "id": "cyberpunk-ice",
+  "light": {
+    "palette": {
+      "neutral": "#03080c",
+      "ink": "#d8fbff",
+      "primary": "#22e4ff",
+      "accent": "#3d8bff",
+      "interactive": "#22e4ff",
+      "success": "#5dffcf",
+      "warning": "#ffe066",
+      "error": "#ff4f6a",
+      "info": "#7fd7ff",
+      "diffAdd": "#0d4f45",
+      "diffDelete": "#6b1828"
+    }
+  },
+  "dark": {
+    "palette": {
+      "neutral": "#03080c",
+      "ink": "#d8fbff",
+      "primary": "#22e4ff",
+      "accent": "#3d8bff",
+      "interactive": "#22e4ff",
+      "success": "#5dffcf",
+      "warning": "#ffe066",
+      "error": "#ff4f6a",
+      "info": "#7fd7ff",
+      "diffAdd": "#0d4f45",
+      "diffDelete": "#6b1828"
+    }
+  }
+}

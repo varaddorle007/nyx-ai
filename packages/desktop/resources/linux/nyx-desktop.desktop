@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=NYX
+Exec=/opt/NYX/ai.nyx.desktop %U
+Terminal=false
+Type=Application
+Icon=ai.nyx.desktop
+StartupWMClass=ai.nyx.desktop
+NoDisplay=true
+Comment=Open source AI coding agent
+Categories=Development;

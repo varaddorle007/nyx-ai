@@ -1,0 +1,9 @@
+/* Style themes (see registry.ts). Unlayered on purpose: a style's look wins over component
+   styles and utilities, while every rule stays scoped under html[data-nyx-style]. */
+@import "./css/base.css";
+@import "./css/frutiger-aero.css";
+@import "./css/cyberpunk.css";
+@import "./css/vaporwave.css";
+@import "./css/liquid-glass.css";
+@import "./css/xp-luna.css";
+@import "./css/terminal-crt.css";

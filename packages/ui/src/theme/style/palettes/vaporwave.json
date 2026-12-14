@@ -1,0 +1,35 @@
+{
+  "$schema": "https://opencode.ai/desktop-theme.json",
+  "name": "Vaporwave",
+  "id": "vaporwave",
+  "light": {
+    "palette": {
+      "neutral": "#fff1fa",
+      "ink": "#3a1450",
+      "primary": "#ff4fb3",
+      "accent": "#18b5a6",
+      "interactive": "#e0379e",
+      "success": "#13a873",
+      "warning": "#e08a00",
+      "error": "#e0325a",
+      "info": "#8a5cff",
+      "diffAdd": "#bff5e6",
+      "diffDelete": "#ffc2d6"
+    }
+  },
+  "dark": {
+    "palette": {
+      "neutral": "#170a28",
+      "ink": "#ffe9f8",
+      "primary": "#ff71ce",
+      "accent": "#01cdfe",
+      "interactive": "#ff71ce",
+      "success": "#05ffa1",
+      "warning": "#fffb96",
+      "error": "#ff5a7a",
+      "info": "#b967ff",
+      "diffAdd": "#0f5a44",
+      "diffDelete": "#6b1a3a"
+    }
+  }
+}

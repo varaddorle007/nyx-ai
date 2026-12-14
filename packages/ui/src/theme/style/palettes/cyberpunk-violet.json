@@ -1,0 +1,35 @@
+{
+  "$schema": "https://opencode.ai/desktop-theme.json",
+  "name": "Cyberpunk Violet",
+  "id": "cyberpunk-violet",
+  "light": {
+    "palette": {
+      "neutral": "#08061a",
+      "ink": "#efe8ff",
+      "primary": "#8f5bff",
+      "accent": "#3d7bff",
+      "interactive": "#9d6bff",
+      "success": "#4dffb8",
+      "warning": "#ffd35c",
+      "error": "#ff4f8b",
+      "info": "#c86bff",
+      "diffAdd": "#11513f",
+      "diffDelete": "#6d1638"
+    }
+  },
+  "dark": {
+    "palette": {
+      "neutral": "#08061a",
+      "ink": "#efe8ff",
+      "primary": "#8f5bff",
+      "accent": "#3d7bff",
+      "interactive": "#9d6bff",
+      "success": "#4dffb8",
+      "warning": "#ffd35c",
+      "error": "#ff4f8b",
+      "info": "#c86bff",
+      "diffAdd": "#11513f",
+      "diffDelete": "#6d1638"
+    }
+  }
+}

@@ -1,0 +1,68 @@
+/* Liquid Glass: very clear, modern glass over a photo, and nothing else. It keeps the
+   user's color theme; the glass is tinted from it. */
+
+html[data-nyx-style="liquid-glass"] {
+  --nyx-backdrop-base: #dfe7f1;
+  --nyx-backdrop-art: url("../../../assets/backgrounds/liquid-glass.webp") center / cover no-repeat;
+  --nyx-panel-bg: color-mix(in srgb, var(--v2-background-bg-base) 76%, transparent);
+  --nyx-panel-solid: var(--v2-background-bg-base);
+  --nyx-panel-radius: 18px;
+  --nyx-panel-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.8), 0 10px 34px rgb(30 40 70 / 0.14);
+  --nyx-panel-filter: blur(30px) saturate(1.8);
+  --nyx-sidebar-bg: color-mix(in srgb, var(--v2-background-bg-base) 74%, transparent);
+  --nyx-sidebar-shadow: inset -1px 0 0 rgb(255 255 255 / 0.5);
+  --nyx-overlay-bg: color-mix(in srgb, var(--v2-background-bg-layer-01) 78%, transparent);
+  --nyx-overlay-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6), 0 18px 48px rgb(30 40 70 / 0.22);
+  --nyx-overlay-radius: 16px;
+  --nyx-input-bg: color-mix(in srgb, var(--v2-background-bg-base) 70%, transparent);
+  --nyx-input-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6), 0 2px 10px rgb(30 40 70 / 0.08);
+  --nyx-input-radius: 20px;
+  --nyx-scrollbar: rgb(120 130 150 / 0.45);
+  /* The faintest text sits on color showing through the glass: a shade deeper keeps it readable. */
+  --v2-text-text-faint: color-mix(in srgb, var(--v2-text-text-muted) 92%, transparent);
+}
+
+html[data-nyx-style="liquid-glass"][data-color-scheme="dark"] {
+  --nyx-backdrop-base: #0b0d14;
+  --nyx-backdrop-art: url("../../../assets/backgrounds/liquid-glass-night.webp") center / cover no-repeat;
+  --nyx-panel-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.12), inset 0 1px 0 rgb(255 255 255 / 0.18), 0 10px 34px rgb(0 0 0 / 0.4);
+  --nyx-sidebar-shadow: inset -1px 0 0 rgb(255 255 255 / 0.1);
+  --nyx-overlay-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14), 0 18px 48px rgb(0 0 0 / 0.5);
+  --nyx-input-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+  --nyx-scrollbar: rgb(200 210 230 / 0.3);
+}
+
+html[data-nyx-style="liquid-glass"] [data-component="button-v2"] {
+  border-radius: 999px;
+}
+
+html[data-nyx-style="liquid-glass"]
+  [data-component="button-v2"]:is([data-variant="neutral"], [data-variant="outline"]) {
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.18));
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.6),
+    inset 0 1px 0 rgb(255 255 255 / 0.85),
+    0 1px 4px rgb(30 40 70 / 0.12);
+}
+
+html[data-nyx-style="liquid-glass"][data-color-scheme="dark"]
+  [data-component="button-v2"]:is([data-variant="neutral"], [data-variant="outline"]) {
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.04));
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.16),
+    inset 0 1px 0 rgb(255 255 255 / 0.22);
+}
+
+html[data-nyx-style="liquid-glass"] :is([data-component="icon-button-v2"], [data-component="icon-button"]) {
+  border-radius: 999px;
+}
+
+html[data-nyx-style="liquid-glass"] [data-component="text-input-v2"] {
+  border-radius: 999px;
+}
+
+html[data-nyx-style="liquid-glass"] [data-component="textarea-v2"] {
+  border-radius: 16px;
+}

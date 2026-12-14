@@ -1,0 +1,101 @@
+/* Terminal CRT: green phosphor on black, glowing titles, scan lines over the whole window.
+   Dark only. */
+
+html[data-nyx-style="terminal-crt"] {
+  --nyx-phosphor: #33ff66;
+  --nyx-glow: rgb(51 255 102 / 0.55);
+  --nyx-line: rgb(51 255 102 / 0.38);
+  --nyx-backdrop-base: #010702;
+  --nyx-backdrop-art:
+    radial-gradient(80% 70% at 50% 45%, rgb(20 90 35 / 0.45), transparent 75%),
+    repeating-linear-gradient(0deg, rgb(51 255 102 / 0.04) 0 1px, transparent 1px 3px), #010702;
+  --nyx-panel-bg: rgb(2 14 5 / 0.9);
+  --nyx-panel-solid: #020e05;
+  --nyx-panel-radius: 4px;
+  --nyx-panel-shadow: inset 0 0 0 1px var(--nyx-line), 0 0 22px rgb(51 255 102 / 0.12);
+  --nyx-panel-filter: blur(6px);
+  --nyx-sidebar-bg: rgb(1 10 3 / 0.86);
+  --nyx-sidebar-shadow: inset -1px 0 0 var(--nyx-line);
+  --nyx-overlay-bg: rgb(2 16 6 / 0.97);
+  --nyx-overlay-shadow: inset 0 0 0 1px var(--nyx-phosphor), 0 0 30px rgb(51 255 102 / 0.2);
+  --nyx-overlay-radius: 4px;
+  --nyx-input-bg: rgb(0 8 2 / 0.95);
+  --nyx-input-shadow: inset 0 0 0 1px var(--nyx-line);
+  --nyx-input-radius: 4px;
+  --nyx-scrollbar: var(--nyx-line);
+}
+
+html[data-nyx-style="terminal-crt"]
+  :is(
+    .settings-tab-title,
+    [data-slot="dialog-header-title"],
+    [data-slot="dialog-title"],
+    [data-slot="settings-row-title"]
+  ) {
+  font-family: var(--font-family-mono);
+  color: var(--nyx-phosphor);
+  text-shadow: 0 0 7px var(--nyx-glow);
+}
+
+html[data-nyx-style="terminal-crt"] [data-component="button-v2"] {
+  border-radius: 2px;
+  color: var(--nyx-phosphor);
+}
+
+html[data-nyx-style="terminal-crt"]
+  [data-component="button-v2"]:is(
+    [data-variant="neutral"],
+    [data-variant="outline"],
+    [data-variant="warning"],
+    [data-variant="danger"]
+  ) {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--nyx-line);
+  text-shadow: 0 0 6px var(--nyx-glow);
+}
+
+/* Highlighted like a selected terminal line: green block, black text. */
+html[data-nyx-style="terminal-crt"] [data-component="button-v2"]:is([data-variant="contrast"], [data-variant="submit"]),
+html[data-nyx-style="terminal-crt"]
+  [data-component="button-v2"]:not([data-variant^="ghost"]):is(:hover, [data-state="hover"]):not(:disabled) {
+  background: var(--nyx-phosphor);
+  color: #001a06;
+  text-shadow: none;
+  box-shadow: 0 0 14px var(--nyx-glow);
+}
+
+html[data-nyx-style="terminal-crt"] :is([data-component="text-input-v2"], [data-component="textarea-v2"]) {
+  border-radius: 2px;
+}
+
+/* Scan lines and a soft vignette over everything; they never take a click. */
+html[data-nyx-style="terminal-crt"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgb(0 0 0 / 0.16) 0 1px, transparent 1px 3px),
+    radial-gradient(120% 90% at 50% 50%, transparent 60%, rgb(0 0 0 / 0.45));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-nyx-style="terminal-crt"] body::after {
+    animation: nyx-crt-flicker 6s steps(1) infinite;
+  }
+}
+
+@keyframes nyx-crt-flicker {
+  0%,
+  96%,
+  100% {
+    opacity: 1;
+  }
+  97% {
+    opacity: 0.82;
+  }
+  98% {
+    opacity: 0.95;
+  }
+}

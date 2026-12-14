@@ -1,0 +1,262 @@
+/* Cyberpunk: a sci-fi HUD. Chamfered corners (never rounded), thin neon outlines, corner
+   brackets and tick marks, a faint grid. Four palettes share every shape below. */
+
+html[data-nyx-style="cyberpunk-neon"] {
+  --nyx-photo: url("../../../assets/backgrounds/cyberpunk-neon.webp");
+  --nyx-neon: #ff2bd6;
+  --nyx-neon-2: #22e4ff;
+  --nyx-ink: #0b0814;
+  --nyx-on-neon: #12001a;
+}
+
+html[data-nyx-style="cyberpunk-amber"] {
+  --nyx-photo: url("../../../assets/backgrounds/cyberpunk-amber.webp");
+  --nyx-neon: #ffb000;
+  --nyx-neon-2: #ff7a1a;
+  --nyx-ink: #0d0a05;
+  --nyx-on-neon: #1c1100;
+}
+
+html[data-nyx-style="cyberpunk-ice"] {
+  --nyx-photo: url("../../../assets/backgrounds/cyberpunk-ice.webp");
+  --nyx-neon: #22e4ff;
+  --nyx-neon-2: #3d8bff;
+  --nyx-ink: #050c12;
+  --nyx-on-neon: #001820;
+}
+
+html[data-nyx-style="cyberpunk-violet"] {
+  --nyx-photo: url("../../../assets/backgrounds/cyberpunk-violet.webp");
+  --nyx-neon: #a07bff;
+  --nyx-neon-2: #3d7bff;
+  --nyx-ink: #0a0820;
+  --nyx-on-neon: #0c0424;
+  --nyx-neon-fill: linear-gradient(90deg, #8f5bff, #3d7bff);
+}
+
+html[data-nyx-style^="cyberpunk-"] {
+  --nyx-cut: 7px;
+  --nyx-line: color-mix(in srgb, var(--nyx-neon) 42%, transparent);
+  --nyx-faint: color-mix(in srgb, var(--nyx-neon) 14%, transparent);
+  --nyx-backdrop-base: var(--nyx-ink);
+  --nyx-panel-solid: var(--nyx-ink);
+  --nyx-panel-radius: 0;
+  --nyx-panel-filter: blur(10px) saturate(1.2);
+  --nyx-brackets:
+    linear-gradient(var(--nyx-neon), var(--nyx-neon)) 0 0 / 18px 2px no-repeat,
+    linear-gradient(var(--nyx-neon), var(--nyx-neon)) 0 0 / 2px 18px no-repeat,
+    linear-gradient(var(--nyx-neon), var(--nyx-neon)) 100% 0 / 18px 2px no-repeat,
+    linear-gradient(var(--nyx-neon), var(--nyx-neon)) 100% 0 / 2px 18px no-repeat,
+    linear-gradient(var(--nyx-neon), var(--nyx-neon)) 0 100% / 18px 2px no-repeat,
+    linear-gradient(var(--nyx-neon), var(--nyx-neon)) 0 100% / 2px 18px no-repeat,
+    linear-gradient(var(--nyx-neon), var(--nyx-neon)) 100% 100% / 18px 2px no-repeat,
+    linear-gradient(var(--nyx-neon), var(--nyx-neon)) 100% 100% / 2px 18px no-repeat,
+    repeating-linear-gradient(90deg, var(--nyx-line) 0 1px, transparent 1px 10px) 50% 0 / 121px 5px no-repeat;
+  --nyx-panel-bg: var(--nyx-brackets), color-mix(in srgb, var(--nyx-ink) 84%, transparent);
+  --nyx-panel-shadow: inset 0 0 0 1px var(--nyx-line), 0 0 24px var(--nyx-faint);
+  --nyx-sidebar-bg: color-mix(in srgb, var(--nyx-ink) 78%, transparent);
+  --nyx-sidebar-shadow: inset -1px 0 0 var(--nyx-line);
+  --nyx-overlay-bg: var(--nyx-brackets), color-mix(in srgb, var(--nyx-ink) 94%, transparent);
+  --nyx-overlay-shadow: inset 0 0 0 1px var(--nyx-line), 0 0 34px var(--nyx-faint), 0 18px 40px rgb(0 0 0 / 0.6);
+  --nyx-overlay-radius: 0;
+  --nyx-input-bg: color-mix(in srgb, var(--nyx-ink) 92%, transparent);
+  --nyx-input-shadow: inset 0 0 0 1px var(--nyx-line);
+  --nyx-input-radius: 0;
+  --nyx-scrollbar: var(--nyx-line);
+  --nyx-backdrop-art:
+    radial-gradient(ellipse 70% 45% at 50% 108%, color-mix(in srgb, var(--nyx-neon) 34%, transparent), transparent 70%),
+    radial-gradient(
+      ellipse 55% 40% at 88% -8%,
+      color-mix(in srgb, var(--nyx-neon-2) 24%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(transparent calc(100% - 1px), var(--nyx-faint) 0) 0 0 / 44px 44px,
+    linear-gradient(90deg, transparent calc(100% - 1px), var(--nyx-faint) 0) 0 0 / 44px 44px,
+    linear-gradient(rgb(0 0 0 / 0.35), rgb(0 0 0 / 0.35)),
+    var(--nyx-photo) center / cover no-repeat;
+}
+
+/* Labels and titles in the mono font, set like a HUD. Body text and buttons keep the UI font
+   so nothing changes width. */
+html[data-nyx-style^="cyberpunk-"]
+  :is(
+    .settings-tab-title,
+    [data-slot="dialog-header-title"],
+    [data-slot="dialog-title"],
+    [data-slot="settings-row-title"]
+  ) {
+  font-family: var(--font-family-mono);
+  letter-spacing: 0.02em;
+  color: var(--nyx-neon);
+  text-shadow: 0 0 8px color-mix(in srgb, var(--nyx-neon) 55%, transparent);
+}
+
+/* Buttons: the outline (::before) and the fill (::after) are chamfered shapes, so a hover
+   glow follows the cut corners. */
+html[data-nyx-style^="cyberpunk-"] [data-component="button-v2"] {
+  border-radius: 0;
+  isolation: isolate;
+  background: none;
+  box-shadow: none;
+  color: var(--nyx-neon);
+  transition: filter 140ms ease-out;
+}
+
+html[data-nyx-style^="cyberpunk-"]
+  [data-component="button-v2"]:is(
+    [data-variant="neutral"],
+    [data-variant="outline"],
+    [data-variant="contrast"],
+    [data-variant="submit"],
+    [data-variant="danger"],
+    [data-variant="warning"]
+  )::before,
+html[data-nyx-style^="cyberpunk-"]
+  [data-component="button-v2"]:is(
+    [data-variant="neutral"],
+    [data-variant="outline"],
+    [data-variant="contrast"],
+    [data-variant="submit"],
+    [data-variant="danger"],
+    [data-variant="warning"]
+  )::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  clip-path: polygon(
+    var(--nyx-cut) 0,
+    100% 0,
+    100% calc(100% - var(--nyx-cut)),
+    calc(100% - var(--nyx-cut)) 100%,
+    0 100%,
+    0 var(--nyx-cut)
+  );
+}
+
+html[data-nyx-style^="cyberpunk-"] [data-component="button-v2"]::before {
+  inset: 0;
+  background: var(--nyx-line);
+}
+
+html[data-nyx-style^="cyberpunk-"] [data-component="button-v2"]::after {
+  inset: 1px;
+  background: color-mix(in srgb, var(--nyx-ink) 92%, var(--nyx-neon));
+}
+
+html[data-nyx-style^="cyberpunk-"] [data-component="button-v2"]:is([data-variant="contrast"], [data-variant="submit"]) {
+  color: var(--nyx-on-neon);
+}
+
+html[data-nyx-style^="cyberpunk-"]
+  [data-component="button-v2"]:is([data-variant="contrast"], [data-variant="submit"])::before,
+html[data-nyx-style^="cyberpunk-"]
+  [data-component="button-v2"]:is([data-variant="contrast"], [data-variant="submit"])::after {
+  background: var(--nyx-neon-fill, var(--nyx-neon));
+}
+
+html[data-nyx-style^="cyberpunk-"] [data-component="button-v2"][data-variant="danger"] {
+  color: #ff4f6a;
+}
+
+html[data-nyx-style^="cyberpunk-"] [data-component="button-v2"][data-variant="danger"]::before {
+  background: #ff4f6a;
+}
+
+html[data-nyx-style^="cyberpunk-"] [data-component="button-v2"]:is(:hover, [data-state="hover"]):not(:disabled) {
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--nyx-neon) 70%, transparent));
+}
+
+html[data-nyx-style^="cyberpunk-"]
+  [data-component="button-v2"]:is(:hover, [data-state="hover"]):not(:disabled)::before {
+  background: var(--nyx-neon-fill, var(--nyx-neon));
+}
+
+/* Ghost buttons light up with a chamfered tint on hover. */
+html[data-nyx-style^="cyberpunk-"]
+  [data-component="button-v2"]:is(
+    [data-variant="ghost"],
+    [data-variant="ghost-muted"],
+    [data-variant="ghost-faint"]
+  ):is(:hover, [data-state="hover"]):not(:disabled) {
+  background: var(--nyx-faint);
+  clip-path: polygon(
+    var(--nyx-cut) 0,
+    100% 0,
+    100% calc(100% - var(--nyx-cut)),
+    calc(100% - var(--nyx-cut)) 100%,
+    0 100%,
+    0 var(--nyx-cut)
+  );
+}
+
+html[data-nyx-style^="cyberpunk-"] :is([data-component="icon-button-v2"], [data-component="icon-button"]) {
+  border-radius: 0;
+}
+
+html[data-nyx-style^="cyberpunk-"]
+  :is([data-component="icon-button-v2"], [data-component="icon-button"]):is(:hover, [data-state="hover"]):not(
+    :disabled
+  ) {
+  background: var(--nyx-faint);
+  color: var(--nyx-neon);
+  box-shadow: inset 0 0 0 1px var(--nyx-line);
+}
+
+html[data-nyx-style^="cyberpunk-"] :is([data-component="text-input-v2"], [data-component="textarea-v2"]) {
+  border-radius: 0;
+}
+
+html[data-nyx-style^="cyberpunk-"] :is([data-component="composer"], [data-component="text-input-v2"]):focus-within {
+  box-shadow:
+    inset 0 0 0 1px var(--nyx-neon),
+    0 0 16px color-mix(in srgb, var(--nyx-neon) 35%, transparent);
+}
+
+html[data-nyx-style^="cyberpunk-"] :is([data-component="menu-v2-item"], [data-component="tabs-v2"] [role="tab"]) {
+  border-radius: 0;
+}
+
+html[data-nyx-style^="cyberpunk-"] ::-webkit-scrollbar-thumb {
+  border-radius: 0;
+}
+
+/* A slow scan line sweeping down the background. */
+html[data-nyx-style^="cyberpunk-"] [data-slot="nyx-backdrop-fx"]::before {
+  content: "";
+  position: absolute;
+  inset: -20% 0 auto 0;
+  height: 18%;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--nyx-neon-2) 10%, transparent), transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-nyx-style^="cyberpunk-"] [data-slot="nyx-backdrop-fx"]::before {
+    animation: nyx-scan 9s linear infinite;
+  }
+
+  html[data-nyx-style^="cyberpunk-"] [data-component="button-v2"]:is(:hover, [data-state="hover"]):not(:disabled) {
+    animation: nyx-flicker 260ms steps(1) 1;
+  }
+}
+
+@keyframes nyx-scan {
+  to {
+    transform: translateY(700%);
+  }
+}
+
+@keyframes nyx-flicker {
+  0% {
+    opacity: 0.55;
+  }
+  30% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0.75;
+  }
+  70% {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,119 @@
+/* Windows XP "Luna": a blue title bar, beige and white windows, glossy push buttons with the
+   orange hover ring, and a green Start-style primary button. Light only. */
+
+html[data-nyx-style="xp-luna"] {
+  --nyx-backdrop-base: #3a8fd8;
+  --nyx-backdrop-art: url("../../../assets/backgrounds/xp-luna.webp") center / cover no-repeat;
+  --nyx-luna-blue: linear-gradient(180deg, #0a5fe8 0%, #3c8dff 9%, #2a72f0 30%, #0f57dd 88%, #0844c4 100%);
+  --nyx-panel-bg: #ffffff;
+  --nyx-panel-solid: #ffffff;
+  --nyx-panel-radius: 8px 8px 0 0;
+  --nyx-panel-shadow: inset 0 0 0 1px #0831d9, inset 0 0 0 3px #3b7ff0, 2px 4px 14px rgb(0 20 80 / 0.35);
+  --nyx-panel-filter: none;
+  --nyx-sidebar-bg: linear-gradient(180deg, #d6e3f9 0%, #b9cdf3 100%);
+  --nyx-sidebar-shadow: inset -1px 0 0 #7a96df;
+  --nyx-overlay-bg: #ffffff;
+  --nyx-overlay-shadow: inset 0 0 0 1px #0831d9, 3px 6px 18px rgb(0 20 80 / 0.4);
+  --nyx-overlay-radius: 8px 8px 0 0;
+  --nyx-input-bg: #ffffff;
+  --nyx-input-shadow: inset 0 0 0 1px #7f9db9;
+  --nyx-input-radius: 0;
+  --nyx-scrollbar: linear-gradient(90deg, #c8d8fb, #b0c8f6);
+  /* The session's title bar reads as an Explorer toolbar. */
+  --nyx-header-bg: var(--v2-background-bg-base);
+}
+
+/* The window's own title bar turns Luna blue, with white type. */
+html[data-nyx-style="xp-luna"] [data-nyx-surface="titlebar"] {
+  background: var(--nyx-luna-blue);
+  color: #fff;
+  text-shadow: 0 1px 1px rgb(0 0 60 / 0.6);
+}
+
+html[data-nyx-style="xp-luna"]
+  [data-nyx-surface="titlebar"]
+  :is([data-component="icon-button-v2"], [data-component="icon-button"], button) {
+  color: #fff;
+}
+
+html[data-nyx-style="xp-luna"] [data-component="dialog-v2"] [data-slot="dialog-header"] {
+  background: var(--nyx-luna-blue);
+  color: #fff;
+  text-shadow: 0 1px 1px rgb(0 0 60 / 0.6);
+}
+
+html[data-nyx-style="xp-luna"]
+  [data-component="dialog-v2"]
+  [data-slot="dialog-header"]
+  :is([data-slot="dialog-title"], [data-slot="dialog-header-title"], [data-slot="dialog-description"]) {
+  color: #fff;
+}
+
+html[data-nyx-style="xp-luna"] [data-component="button-v2"] {
+  border-radius: 3px;
+}
+
+html[data-nyx-style="xp-luna"]
+  [data-component="button-v2"]:is(
+    [data-variant="neutral"],
+    [data-variant="outline"],
+    [data-variant="warning"],
+    [data-variant="danger"]
+  ) {
+  background-image: linear-gradient(180deg, #ffffff 0%, #f4f4f0 45%, #e8e5d8 88%, #d6d0bd 100%);
+  color: #000;
+  box-shadow:
+    inset 0 0 0 1px #003c74,
+    inset 0 -2px 0 rgb(0 0 0 / 0.07);
+}
+
+html[data-nyx-style="xp-luna"]
+  [data-component="button-v2"]:is(
+    [data-variant="neutral"],
+    [data-variant="outline"],
+    [data-variant="warning"],
+    [data-variant="danger"]
+  ):is(:hover, [data-state="hover"]):not(:disabled) {
+  box-shadow:
+    inset 0 0 0 1px #003c74,
+    inset 0 0 0 3px #f9c157,
+    inset 0 -2px 0 rgb(0 0 0 / 0.07);
+}
+
+html[data-nyx-style="xp-luna"]
+  [data-component="button-v2"]:is(
+    [data-variant="neutral"],
+    [data-variant="outline"],
+    [data-variant="warning"],
+    [data-variant="danger"]
+  ):active:not(:disabled) {
+  background-image: linear-gradient(180deg, #d6d0bd 0%, #e8e5d8 20%, #f4f4f0 100%);
+}
+
+/* The green Start button, rounded on its right like the original. */
+html[data-nyx-style="xp-luna"] [data-component="button-v2"]:is([data-variant="contrast"], [data-variant="submit"]) {
+  border-radius: 3px 12px 12px 3px;
+  background-image: linear-gradient(180deg, #6fd25a 0%, #3f9f2a 42%, #31891f 58%, #4cb437 100%);
+  color: #fff;
+  text-shadow: 0 1px 1px rgb(0 40 0 / 0.65);
+  box-shadow:
+    inset 0 0 0 1px #2a6e1c,
+    inset 0 1px 0 rgb(255 255 255 / 0.45);
+}
+
+html[data-nyx-style="xp-luna"]
+  [data-component="button-v2"]:is([data-variant="contrast"], [data-variant="submit"]):is(
+    :hover,
+    [data-state="hover"]
+  ):not(:disabled) {
+  filter: brightness(1.08);
+}
+
+html[data-nyx-style="xp-luna"] :is([data-component="text-input-v2"], [data-component="textarea-v2"]) {
+  border-radius: 0;
+}
+
+html[data-nyx-style="xp-luna"] ::-webkit-scrollbar-thumb {
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px #8ba7e6;
+}

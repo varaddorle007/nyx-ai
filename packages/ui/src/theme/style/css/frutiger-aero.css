@@ -1,0 +1,227 @@
+/* Frutiger Aero: glossy liquid glass, sky blue and grass green. Light by default; the dark
+   mode is "night aqua", under the sea. */
+
+html[data-nyx-style="frutiger-aero"] {
+  --nyx-backdrop-base: #4fbdf0;
+  --nyx-backdrop-art: url("../../../assets/backgrounds/frutiger-aero.webp") center / cover no-repeat;
+  --nyx-panel-bg: linear-gradient(180deg, rgb(255 255 255 / 0.8), rgb(232 247 255 / 0.66));
+  --nyx-panel-solid: #f2faff;
+  --nyx-panel-radius: 16px;
+  --nyx-panel-shadow:
+    0 12px 34px rgb(0 70 140 / 0.24), inset 0 0 0 1px rgb(255 255 255 / 0.9), inset 0 2px 0 rgb(255 255 255 / 0.95);
+  --nyx-panel-filter: blur(20px) saturate(1.6);
+  --nyx-sidebar-bg: linear-gradient(180deg, rgb(255 255 255 / 0.62), rgb(220 243 255 / 0.5));
+  --nyx-sidebar-shadow: inset -1px 0 0 rgb(255 255 255 / 0.85);
+  --nyx-overlay-bg: linear-gradient(180deg, rgb(255 255 255 / 0.94), rgb(234 248 255 / 0.88));
+  --nyx-overlay-shadow: 0 20px 54px rgb(0 60 120 / 0.32), inset 0 0 0 1px rgb(255 255 255 / 0.95);
+  --nyx-overlay-radius: 18px;
+  --nyx-input-bg: linear-gradient(180deg, rgb(236 248 255 / 0.92), rgb(255 255 255 / 0.97));
+  --nyx-input-shadow:
+    inset 0 2px 6px rgb(0 70 140 / 0.16), inset 0 0 0 1px rgb(110 185 235 / 0.85), 0 1px 0 rgb(255 255 255 / 0.9);
+  --nyx-input-radius: 22px;
+  --nyx-scrollbar: linear-gradient(90deg, #9fe6ff, #2fb8f0);
+  --nyx-jelly-neutral: linear-gradient(180deg, #ffffff 0%, #eaf8ff 48%, #cdeeff 52%, #e6f7ff 100%);
+  --nyx-jelly-blue: linear-gradient(180deg, #8ae4ff 0%, #33bdf2 48%, #0b95e3 52%, #39c6ff 100%);
+  --nyx-jelly-green: linear-gradient(180deg, #c2f58c 0%, #63cf2b 48%, #3aa412 52%, #72de38 100%);
+  --nyx-jelly-red: linear-gradient(180deg, #ffb3a8 0%, #ff5a47 48%, #dc2f1f 52%, #ff6b57 100%);
+  --nyx-jelly-amber: linear-gradient(180deg, #ffe7a3 0%, #ffbe2e 48%, #f09a00 52%, #ffc94d 100%);
+  --nyx-jelly-edge: rgb(80 165 220 / 0.85);
+}
+
+html[data-nyx-style="frutiger-aero"][data-color-scheme="dark"] {
+  --nyx-backdrop-base: #04324a;
+  --nyx-backdrop-art: url("../../../assets/backgrounds/frutiger-aero-night.webp") center / cover no-repeat;
+  --nyx-panel-bg: linear-gradient(180deg, rgb(10 52 74 / 0.72), rgb(4 30 46 / 0.66));
+  --nyx-panel-solid: #072638;
+  --nyx-panel-shadow:
+    0 12px 34px rgb(0 0 0 / 0.4), inset 0 0 0 1px rgb(120 225 255 / 0.32), inset 0 1px 0 rgb(190 245 255 / 0.4);
+  --nyx-sidebar-bg: linear-gradient(180deg, rgb(8 46 66 / 0.62), rgb(3 24 38 / 0.56));
+  --nyx-sidebar-shadow: inset -1px 0 0 rgb(120 225 255 / 0.28);
+  --nyx-overlay-bg: linear-gradient(180deg, rgb(12 58 82 / 0.94), rgb(5 32 48 / 0.92));
+  --nyx-overlay-shadow: 0 20px 54px rgb(0 0 0 / 0.5), inset 0 0 0 1px rgb(120 225 255 / 0.4);
+  --nyx-input-bg: linear-gradient(180deg, rgb(3 26 40 / 0.9), rgb(8 44 62 / 0.92));
+  --nyx-input-shadow: inset 0 2px 6px rgb(0 0 0 / 0.4), inset 0 0 0 1px rgb(90 210 255 / 0.5);
+  --nyx-scrollbar: linear-gradient(90deg, #7ff0ff, #1c9fd6);
+  --nyx-jelly-neutral: linear-gradient(180deg, #3d7f9e 0%, #1d5a78 48%, #0f4460 52%, #1f6585 100%);
+  --nyx-jelly-edge: rgb(120 225 255 / 0.55);
+}
+
+/* Jelly buttons: a pill with a bright gloss on the upper half, a soft inner glow and a squish
+   when pressed. Ghost buttons stay flat until hovered, so lists don't fill with bubbles. */
+html[data-nyx-style="frutiger-aero"] [data-component="button-v2"] {
+  border-radius: 999px;
+  isolation: isolate;
+  transition:
+    transform 120ms ease-out,
+    box-shadow 180ms ease-out,
+    filter 180ms ease-out;
+}
+
+html[data-nyx-style="frutiger-aero"]
+  [data-component="button-v2"]:is(
+    [data-variant="neutral"],
+    [data-variant="outline"],
+    [data-variant="contrast"],
+    [data-variant="submit"],
+    [data-variant="danger"],
+    [data-variant="warning"]
+  ) {
+  background-image: var(--nyx-jelly-neutral);
+  box-shadow:
+    0 2px 6px rgb(0 80 150 / 0.24),
+    inset 0 0 0 1px var(--nyx-jelly-edge),
+    inset 0 -3px 6px rgb(255 255 255 / 0.55);
+}
+
+html[data-nyx-style="frutiger-aero"]
+  [data-component="button-v2"]:is(
+    [data-variant="neutral"],
+    [data-variant="outline"],
+    [data-variant="contrast"],
+    [data-variant="submit"],
+    [data-variant="danger"],
+    [data-variant="warning"]
+  )::before {
+  content: "";
+  position: absolute;
+  inset: 1px 3px 52% 3px;
+  z-index: -1;
+  border-radius: 999px 999px 60% 60% / 999px 999px 40% 40%;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.92), rgb(255 255 255 / 0.12));
+  pointer-events: none;
+  transition: opacity 180ms ease-out;
+  opacity: 0.85;
+}
+
+html[data-nyx-style="frutiger-aero"] [data-component="button-v2"]:is([data-variant="contrast"]) {
+  background-image: var(--nyx-jelly-blue);
+  color: #fff;
+  text-shadow: 0 1px 1px rgb(0 60 120 / 0.55);
+  box-shadow:
+    0 3px 10px rgb(0 120 210 / 0.42),
+    inset 0 0 0 1px rgb(0 105 185 / 0.6),
+    inset 0 -3px 7px rgb(170 240 255 / 0.7);
+}
+
+html[data-nyx-style="frutiger-aero"] [data-component="button-v2"][data-variant="submit"] {
+  background-image: var(--nyx-jelly-green);
+  color: #fff;
+  text-shadow: 0 1px 1px rgb(20 80 0 / 0.55);
+  box-shadow:
+    0 3px 10px rgb(40 140 20 / 0.4),
+    inset 0 0 0 1px rgb(40 125 15 / 0.65),
+    inset 0 -3px 7px rgb(210 255 160 / 0.7);
+}
+
+html[data-nyx-style="frutiger-aero"] [data-component="button-v2"][data-variant="danger"] {
+  background-image: var(--nyx-jelly-red);
+  color: #fff;
+  text-shadow: 0 1px 1px rgb(120 10 0 / 0.5);
+}
+
+html[data-nyx-style="frutiger-aero"] [data-component="button-v2"][data-variant="warning"] {
+  background-image: var(--nyx-jelly-amber);
+  color: #3a2400;
+}
+
+html[data-nyx-style="frutiger-aero"] [data-component="button-v2"]:is(:hover, [data-state="hover"]):not(:disabled) {
+  filter: brightness(1.06) saturate(1.12);
+  box-shadow:
+    0 0 14px rgb(90 210 255 / 0.65),
+    0 2px 6px rgb(0 80 150 / 0.24),
+    inset 0 0 0 1px var(--nyx-jelly-edge);
+}
+
+html[data-nyx-style="frutiger-aero"] [data-component="button-v2"]:active:not(:disabled) {
+  transform: scale(0.96, 0.93);
+}
+
+html[data-nyx-style="frutiger-aero"] [data-component="button-v2"]:active:not(:disabled)::before {
+  opacity: 1;
+}
+
+html[data-nyx-style="frutiger-aero"] :is([data-component="icon-button-v2"], [data-component="icon-button"]) {
+  border-radius: 999px;
+}
+
+html[data-nyx-style="frutiger-aero"]
+  :is([data-component="icon-button-v2"], [data-component="icon-button"]):is(:hover, [data-state="hover"]):not(
+    :disabled
+  ) {
+  background: radial-gradient(
+    circle at 50% 28%,
+    rgb(255 255 255 / 0.95),
+    rgb(190 235 255 / 0.6) 58%,
+    rgb(110 195 240 / 0.38)
+  );
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.9),
+    0 1px 5px rgb(0 80 150 / 0.28);
+}
+
+html[data-nyx-style="frutiger-aero"][data-color-scheme="dark"]
+  :is([data-component="icon-button-v2"], [data-component="icon-button"]):is(:hover, [data-state="hover"]):not(
+    :disabled
+  ) {
+  background: radial-gradient(
+    circle at 50% 28%,
+    rgb(170 240 255 / 0.5),
+    rgb(40 140 190 / 0.4) 60%,
+    rgb(10 70 100 / 0.3)
+  );
+  box-shadow: inset 0 0 0 1px rgb(150 235 255 / 0.5);
+}
+
+html[data-nyx-style="frutiger-aero"] :is([data-component="text-input-v2"], [data-component="textarea-v2"]) {
+  border-radius: 14px;
+}
+
+/* Bubbles drifting up behind the panels: one layer moved by the compositor. */
+html[data-nyx-style="frutiger-aero"] [data-slot="nyx-backdrop-fx"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -600px 0;
+  opacity: 0.7;
+  background-image:
+    radial-gradient(
+      circle at 50% 50%,
+      rgb(255 255 255 / 0.85) 0 2px,
+      rgb(255 255 255 / 0.1) 4px 10px,
+      rgb(255 255 255 / 0.6) 11px 12px,
+      transparent 13px
+    ),
+    radial-gradient(
+      circle at 50% 50%,
+      rgb(255 255 255 / 0.8) 0 1.5px,
+      rgb(255 255 255 / 0.08) 3px 6px,
+      rgb(255 255 255 / 0.55) 7px 8px,
+      transparent 9px
+    ),
+    radial-gradient(
+      circle at 50% 50%,
+      rgb(255 255 255 / 0.7) 0 3px,
+      rgb(255 255 255 / 0.06) 6px 17px,
+      rgb(255 255 255 / 0.5) 18px 19px,
+      transparent 20px
+    );
+  background-size:
+    330px 300px,
+    210px 200px,
+    520px 600px;
+  background-position:
+    40px 80px,
+    150px 20px,
+    260px 340px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-nyx-style="frutiger-aero"] [data-slot="nyx-backdrop-fx"]::before {
+    animation: nyx-aero-bubbles 90s linear infinite;
+  }
+}
+
+@keyframes nyx-aero-bubbles {
+  to {
+    transform: translateY(-600px);
+  }
+}

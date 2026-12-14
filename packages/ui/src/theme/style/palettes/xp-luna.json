@@ -1,0 +1,35 @@
+{
+  "$schema": "https://opencode.ai/desktop-theme.json",
+  "name": "Windows XP Luna",
+  "id": "xp-luna",
+  "light": {
+    "palette": {
+      "neutral": "#ece9d8",
+      "ink": "#1b1b1b",
+      "primary": "#245edb",
+      "accent": "#3a6ea5",
+      "interactive": "#1f56c9",
+      "success": "#2f8a1e",
+      "warning": "#c78a00",
+      "error": "#c8321f",
+      "info": "#5a4fcf",
+      "diffAdd": "#c6f0b8",
+      "diffDelete": "#ffc4bb"
+    }
+  },
+  "dark": {
+    "palette": {
+      "neutral": "#ece9d8",
+      "ink": "#1b1b1b",
+      "primary": "#245edb",
+      "accent": "#3a6ea5",
+      "interactive": "#1f56c9",
+      "success": "#2f8a1e",
+      "warning": "#c78a00",
+      "error": "#c8321f",
+      "info": "#5a4fcf",
+      "diffAdd": "#c6f0b8",
+      "diffDelete": "#ffc4bb"
+    }
+  }
+}

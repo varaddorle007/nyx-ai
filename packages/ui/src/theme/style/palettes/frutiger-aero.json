@@ -1,0 +1,35 @@
+{
+  "$schema": "https://opencode.ai/desktop-theme.json",
+  "name": "Frutiger Aero",
+  "id": "frutiger-aero",
+  "light": {
+    "palette": {
+      "neutral": "#eef8ff",
+      "ink": "#0b2e4a",
+      "primary": "#2fb8f0",
+      "accent": "#39b54a",
+      "interactive": "#0a8fe0",
+      "success": "#2fa80f",
+      "warning": "#e69500",
+      "error": "#e0392f",
+      "info": "#6a5cff",
+      "diffAdd": "#b9f0a8",
+      "diffDelete": "#ff8a80"
+    }
+  },
+  "dark": {
+    "palette": {
+      "neutral": "#061e2c",
+      "ink": "#e4f6ff",
+      "primary": "#3fd0ff",
+      "accent": "#3ad08a",
+      "interactive": "#3fc4ff",
+      "success": "#5edc6a",
+      "warning": "#ffc14d",
+      "error": "#ff6b5e",
+      "info": "#9d8cff",
+      "diffAdd": "#1f6b3a",
+      "diffDelete": "#8a2a2a"
+    }
+  }
+}
