@@ -19,13 +19,15 @@ bun install --frozen-lockfile
 bun run script/nyx-desktop.ts
 ```
 
-The script makes a native build in `packages/desktop/dist`. The Windows x64 target is an NSIS installer, macOS is a ZIP and Linux is an AppImage. These developer builds are unsigned and are not notarized. Review the source before using them. The CLI uses the local storage channel to preserve existing NYX sessions. macOS includes a native dictation helper. Speech input on other platforms depends on runtime support.
+The script makes a native build in `packages/desktop/dist`. The Windows x64 target is an NSIS installer, macOS is a ZIP and Linux is an AppImage. Windows builds are unsigned. Mac builds use an ad hoc signature and are not notarized. Review the source before using them. The CLI uses the local storage channel to preserve existing NYX sessions. macOS includes a native dictation helper. Speech input on other platforms depends on runtime support.
 
 ## Hosted features
 
 This repository contains the desktop client and its local backend. No hosted service, user data, keys or credits are bundled. Set `NYX_SITE_API_BASE_URL` before launching to use a compatible NYX backend over HTTPS. The local development default is `http://localhost:3000`. Hosted chat, account balance and media generation require a configured service, user credentials and available provider quota. Never enter credentials into an untrusted service.
 
 ## Development
+
+The build runs a smoke test of the bundled CLI using temporary settings and a loopback model server. For shell integration tests, use Bash 5 or newer on macOS.
 
 Run `bun run typecheck` from the app, core or desktop package. Run `bun run test:unit` from packages/app or `bun run test` from packages/desktop. Run provider tests from packages/core with `bun test test/plugin/provider-nyx-local.test.ts test/plugin/provider-ollama.test.ts test/plugin/provider-lmstudio.test.ts test/plugin/provider-nyx-site.test.ts`.
 

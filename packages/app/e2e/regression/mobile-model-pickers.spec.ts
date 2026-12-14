@@ -107,7 +107,10 @@ for (const direction of ["ltr", "rtl"] as const) {
         await model.click()
         await models.getByRole("button", { name: "Manage models", exact: true }).click()
         await expect(models).toBeHidden()
-        await expect(page.getByRole("dialog", { name: "Manage models", exact: true })).toBeVisible()
+        const manage = page.getByRole("dialog", { name: "Manage models", exact: true })
+        await expect(manage).toBeVisible()
+        await manage.locator("summary").filter({ hasText: "Local LLMs" }).click()
+        await expect(manage.getByRole("textbox", { name: "Local OpenAI-compatible API URL" })).toBeVisible()
         await expect(page.getByRole("dialog")).toHaveCount(1)
 
         return
@@ -180,13 +183,13 @@ async function openPickerSession(page: Page, direction: "ltr" | "rtl", paid: boo
     ...fixture,
     sessions: fixture.sessions.map((session) => ({
       ...session,
-      model: { id: "mobile-a", providerID: "opencode", variant: "balanced" },
+      model: { id: "mobile-a", providerID: "nyx-site", variant: "balanced" },
     })),
     provider: {
       all: [
         {
-          id: "opencode",
-          name: "OpenCode",
+          id: "nyx-site",
+          name: "NYX",
           models: Object.fromEntries(
             ["a", "b"].map((id) => [
               `mobile-${id}`,
@@ -201,8 +204,8 @@ async function openPickerSession(page: Page, direction: "ltr" | "rtl", paid: boo
           ),
         },
       ],
-      connected: ["opencode"],
-      default: { providerID: "opencode", modelID: "mobile-a" },
+      connected: ["nyx-site"],
+      default: { providerID: "nyx-site", modelID: "mobile-a" },
     },
     pageMessages: () => ({ items: [] }),
   })
@@ -212,7 +215,7 @@ async function openPickerSession(page: Page, direction: "ltr" | "rtl", paid: boo
     localStorage.setItem(
       "opencode.global.dat:model",
       JSON.stringify({
-        user: ["a", "b"].map((id) => ({ providerID: "opencode", modelID: `mobile-${id}`, visibility: "show" })),
+        user: ["a", "b"].map((id) => ({ providerID: "nyx-site", modelID: `mobile-${id}`, visibility: "show" })),
         recent: [],
         variant: {},
       }),

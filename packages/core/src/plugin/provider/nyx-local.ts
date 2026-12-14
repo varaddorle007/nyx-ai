@@ -2,11 +2,13 @@ import { Effect, Schema } from "effect"
 import { createLocalProviderPlugin } from "./local.js"
 
 const Response = Schema.Struct({
-  data: Schema.Array(Schema.Struct({
-    id: Schema.NonEmptyString,
-    context_length: Schema.optional(Schema.Int),
-    supports_tools: Schema.optional(Schema.Boolean),
-  })),
+  data: Schema.Array(
+    Schema.Struct({
+      id: Schema.NonEmptyString,
+      context_length: Schema.optional(Schema.Int),
+      supports_tools: Schema.optional(Schema.Boolean),
+    }),
+  ),
 })
 
 export const make = createLocalProviderPlugin({

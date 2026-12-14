@@ -358,7 +358,7 @@ export function ModelSelectorPopover(props: {
         trigger={props.trigger}
         model={props.model}
         provider={props.provider}
-        onConnect={props.unpaid ? connect : undefined}
+        onConnect={props.unpaid ?? controller.all().every((item) => !item.cost?.input) ? connect : undefined}
         chatgptPlan={chatgptPlan()}
         onClose={() => props.onClose?.()}
         onManage={manage}

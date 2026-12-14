@@ -37,3 +37,8 @@ logs/
 *.bun-build
 tsconfig.tsbuildinfo
 /artifacts/
+
+# NYX desktop builds and native helpers
+/packages/cli/dist-*/
+/packages/desktop/dist-*/
+/packages/desktop/resources/nyx-voice

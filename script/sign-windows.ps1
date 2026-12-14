@@ -20,7 +20,7 @@ $vars = @{
   profile = $env:AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE
 }
 
-if ($vars.Values | Where-Object { -not $_ }) {
+if (@($vars.Values | Where-Object { [string]::IsNullOrWhiteSpace($_) }).Count -gt 0) {
   Write-Host "Skipping Windows signing because Azure Artifact Signing is not configured"
   exit 0
 }
