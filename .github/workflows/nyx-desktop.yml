@@ -1,0 +1,57 @@
+name: NYX Desktop
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-latest
+            target: windows-x64-baseline
+              artifact: '*.exe'
+          - runner: macos-15
+            target: darwin-arm64
+              artifact: '*.zip'
+          - runner: ubuntu-latest
+            target: linux-x64-baseline
+              artifact: '*.AppImage'
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    env:
+      HUSKY: '0'
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      NODE_OPTIONS: --max-old-space-size=6144
+    steps:
+      - if: runner.os == 'Windows'
+        run: git config --global core.longpaths true
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - run: bun install --frozen-lockfile
+      - name: Test provider discovery and NYX cloud integration
+        working-directory: packages/core
+        run: bun test test/plugin/provider-nyx-site.test.ts test/plugin/provider-ollama.test.ts test/plugin/provider-lmstudio.test.ts test/plugin/provider-vllm.test.ts test/plugin/provider-nyx-local.test.ts
+      - name: Test desktop integration
+        working-directory: packages/desktop
+        run: bun test --timeout 30000 electron-builder.config.test.ts src/main/local-models.test.ts
+      - name: Build, check bundled CLI and package desktop
+        run: bun run script/nyx-desktop.ts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nyx-${{ matrix.target }}
+          path: packages/desktop/dist/${{ matrix.artifact }}
+          if-no-files-found: error
+          retention-days: 14
